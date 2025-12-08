@@ -16,33 +16,30 @@ Universitas Indonesia
 
 ---
 
-# 1. Overview
-FlameSense adalah sistem pendeteksi kebakaran berbasis IoT yang menggunakan ESP32 dan FreeRTOS. Sistem ini memanfaatkan tiga sensor utama yaitu LM393 untuk deteksi api, MQ-2 untuk asap atau gas mudah terbakar, dan DHT22 untuk pengukuran suhu dan kelembapan.
+# Introduction
+FlameSense adalah sistem pendeteksi kebakaran berbasis IoT yang dikembangkan menggunakan ESP32 dan FreeRTOS. Sistem ini memanfaatkan tiga sensor utama, yaitu LM393 sebagai pendeteksi api, MQ-2 sebagai pendeteksi asap atau gas mudah terbakar, serta DHT22 yang berfungsi untuk membaca suhu dan kelembapan lingkungan.
 
-Ketika terdeteksi kondisi bahaya, sistem akan mengaktifkan buzzer, LED indikator, serta relay yang mengendalikan pompa air. Seluruh data sensor dikirimkan secara real time ke aplikasi Blynk, sehingga pengguna dapat melakukan monitoring jarak jauh dan mengontrol pompa secara manual.
+Keseluruhan data sensor dikirimkan secara real time melalui platform Blynk untuk memudahkan pemantauan dan pengendalian jarak jauh. Sistem juga dilengkapi aktuator berupa buzzer, LED indikator, dan relay untuk mengaktifkan pompa air sebagai respons terhadap kondisi bahaya.
 
----
-
-# 2. Features
-1. Deteksi api menggunakan sensor LM393  
-2. Deteksi asap atau gas menggunakan sensor MQ-2  
-3. Monitoring suhu dan kelembapan menggunakan DHT22  
-4. Aktivasi otomatis buzzer dan LED indikator  
-5. Pengendalian pompa air menggunakan relay  
-6. Pengiriman data sensor secara real time ke Blynk  
-7. Kontrol manual pompa melalui aplikasi  
-8. Mode otomatis atau manual yang dapat diganti dari Blynk  
+Tujuan dari proyek ini adalah membangun sistem deteksi kebakaran yang responsif, mudah dipantau, serta mampu melakukan tindakan mitigasi otomatis.
 
 ---
 
-# 3. System Architecture
-Sistem terdiri dari ESP32 sebagai pengendali utama yang menjalankan task-task FreeRTOS untuk pembacaan sensor, pemrosesan data, dan pengiriman informasi ke Blynk melalui WiFi.  
+# Implementation
 
-Sensor LM393 mendeteksi nyala api berdasarkan intensitas inframerah. MQ-2 memberikan data tentang asap dan gas mudah terbakar. DHT22 menyediakan suhu dan kelembapan sebagai tambahan parameter lingkungan. Relay mengaktifkan pompa air sebagai sprinkler. Dashboard Blynk menampilkan seluruh data dan status operasional sistem.
+## System Architecture
+Sistem dikendalikan oleh ESP32 yang menjalankan beberapa task pada FreeRTOS.  
+Task utama meliputi pembacaan sensor, pemrosesan status, dan pengiriman data ke Blynk melalui WiFi.
 
----
+Komponen sistem:
+- LM393 untuk deteksi api berdasarkan cahaya inframerah  
+- MQ-2 untuk deteksi asap atau gas  
+- DHT22 untuk suhu dan kelembapan  
+- Relay untuk mengaktifkan pompa air  
+- Buzzer dan LED sebagai indikator bahaya  
+- Aplikasi Blynk untuk monitoring dan kontrol  
 
-# 4. Hardware Connections
+## Hardware Connections
 | Component | ESP32 Pin |
 |----------|-----------|
 | LM393 Flame Sensor (DO) | GPIO 34 |
@@ -52,17 +49,11 @@ Sensor LM393 mendeteksi nyala api berdasarkan intensitas inframerah. MQ-2 member
 | LED Indicator | GPIO 26 |
 | Relay IN | GPIO 14 |
 
-# 5. How the System Works
-ESP32 membaca data dari LM393, MQ-2, dan DHT22 menggunakan task-task FreeRTOS yang berjalan paralel.  
-Setiap hasil pembacaan dibandingkan dengan treshold tertentu untuk menentukan status aman atau bahaya.
+Catatan: Pompa air harus menggunakan power supply yang terpisah untuk mencegah gangguan pada ESP32.
 
-Jika sensor mendeteksi api, asap berlebih, atau suhu tinggi, sistem secara otomatis:  
-1. Mengaktifkan buzzer sebagai alarm  
-2. Menyalakan LED indikator  
-3. Mengaktifkan relay untuk menyalakan pompa air  
-
-Data yang sama dikirim ke aplikasi Blynk sehingga pengguna dapat memantau kondisi dan menyalakan pompa secara manual bila diperlukan.  
-Mode manual dan otomatis dapat dipilih langsung dari aplikasi untuk fleksibilitas pengoperasian.
+## System Operation
+ESP32 membaca ketiga sensor melalui task-task FreeRTOS secara paralel.  
+Ketika pembacaan melampaui ambang batas tertentu, sistem mengaktifkan alarm dan pompa air melalui relay.  
+Seluruh data dan status sistem dikirim secara real time ke dashboard Blynk.
 
 ---
-
